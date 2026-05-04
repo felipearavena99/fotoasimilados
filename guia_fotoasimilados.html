@@ -1,0 +1,1081 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+  :root {
+    --verde-oscuro: #1a3a2a;
+    --verde-medio: #2d5a3d;
+    --verde-claro: #4a8c5c;
+    --verde-suave: #a8d5b5;
+    --crema: #f7f2e8;
+    --crema-oscura: #ede6d6;
+    --dorado: #c4922a;
+    --dorado-suave: #e8c97a;
+    --texto-principal: #1a2e1f;
+    --texto-secundario: #4a5e4f;
+    --rojo-acento: #8b2e2e;
+    --azul-acento: #2e4a8b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--crema);
+    color: var(--texto-principal);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* HEADER */
+  .guide-header {
+    background: var(--verde-oscuro);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .guide-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px);
+  }
+  .guide-header .pretitulo {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--verde-suave);
+    margin-bottom: 0.75rem;
+  }
+  .guide-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .guide-header .subtitulo {
+    font-size: 13px;
+    color: var(--dorado-suave);
+    font-style: italic;
+  }
+  .leaf-deco {
+    display: inline-block;
+    margin: 0 8px;
+    opacity: 0.6;
+    font-size: 18px;
+  }
+
+  /* TABS */
+  .tabs-nav {
+    display: flex;
+    gap: 0;
+    background: var(--verde-medio);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 0.75rem 1.25rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--verde-suave);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.07); }
+  .tab-btn.active { color: var(--dorado-suave); border-bottom-color: var(--dorado); background: rgba(255,255,255,0.08); }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 2rem 2rem 3rem; max-width: 820px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+    margin-bottom: 0.3rem;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--verde-medio);
+    margin: 1.5rem 0 0.5rem;
+  }
+  p { margin-bottom: 1rem; color: var(--texto-principal); }
+  .section-intro {
+    font-size: 13px;
+    color: var(--texto-secundario);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--crema-oscura);
+  }
+
+  /* MAPA CONCEPTUAL */
+  .pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .pillar-card {
+    background: #fff;
+    border: 1px solid var(--crema-oscura);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border-left: 4px solid var(--verde-claro);
+    transition: transform 0.15s;
+  }
+  .pillar-card:hover { transform: translateY(-2px); }
+  .pillar-card.p1 { border-left-color: var(--verde-claro); }
+  .pillar-card.p2 { border-left-color: var(--dorado); }
+  .pillar-card.p3 { border-left-color: var(--rojo-acento); }
+  .pillar-card.p4 { border-left-color: var(--azul-acento); }
+  .pillar-card.p5 { border-left-color: #7a4a8b; grid-column: 1 / -1; }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    opacity: 0.12;
+    color: var(--verde-oscuro);
+    float: right;
+    line-height: 1;
+    margin-top: -4px;
+  }
+  .pillar-card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+  .pillar-card p { font-size: 13.5px; margin: 0; color: var(--texto-secundario); }
+  .relaciones-box {
+    background: var(--verde-oscuro);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+  .relaciones-box strong { color: var(--dorado-suave); }
+
+  /* GLOSARIO */
+  .glosario-search {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--crema-oscura);
+    border-radius: 8px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    margin-bottom: 1.5rem;
+    background: #fff;
+    color: var(--texto-principal);
+  }
+  .glosario-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--crema-oscura);
+  }
+  .glosario-term {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 0.2rem;
+  }
+  .glosario-def { font-size: 13.5px; color: var(--texto-secundario); }
+  .glosario-item.hidden { display: none; }
+
+  /* RESUMEN */
+  .resumen-bloque {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--crema-oscura);
+  }
+  .resumen-parrafo {
+    background: var(--crema-oscura);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0 1rem;
+    font-style: italic;
+    font-size: 14.5px;
+    border-left: 3px solid var(--verde-claro);
+  }
+  .punto-clave {
+    font-size: 13.5px;
+    padding: 0.35rem 0;
+    display: flex;
+    gap: 0.5rem;
+    color: var(--texto-secundario);
+  }
+  .punto-clave::before {
+    content: '→';
+    color: var(--verde-claro);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .dato-tabla {
+    background: #fff;
+    border: 1px solid var(--crema-oscura);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .dato-tabla span:last-child { font-weight: 600; color: var(--verde-oscuro); }
+
+  /* POR QUÉ IMPORTA */
+  .importancia-card {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1rem;
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--crema-oscura);
+  }
+  .importancia-icono {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--verde-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .importancia-card h3 { margin: 0 0 0.3rem; font-size: 0.95rem; }
+  .importancia-card p { font-size: 13.5px; color: var(--texto-secundario); margin: 0; }
+
+  /* PROTOCOLOS */
+  .protocolo-box {
+    background: #fff;
+    border: 2px solid var(--verde-suave);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .protocolo-box h3 { color: var(--verde-oscuro); margin: 0 0 0.75rem; }
+  .protocolo-paso {
+    display: flex;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--crema-oscura);
+    font-size: 13.5px;
+    align-items: flex-start;
+  }
+  .paso-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--verde-oscuro);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tabla-velocidades {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 1rem;
+  }
+  .tabla-velocidades th {
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    text-align: left;
+    font-weight: 600;
+  }
+  .tabla-velocidades td {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--crema-oscura);
+  }
+  .tabla-velocidades tr:nth-child(even) td { background: var(--crema); }
+  .tabla-velocidades td:last-child { font-weight: 600; text-align: right; }
+  .vel-bar {
+    display: inline-block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--verde-claro);
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  /* QUIZ */
+  .quiz-pregunta {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--crema-oscura);
+    transition: border-color 0.2s;
+  }
+  .quiz-pregunta.resuelta-bien { border-color: #4a8c5c; background: #f0f9f3; }
+  .quiz-pregunta.resuelta-mal { border-color: #8b2e2e; background: #fdf3f3; }
+  .quiz-num {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+    margin-bottom: 0.5rem;
+  }
+  .quiz-enunciado { font-size: 14.5px; font-weight: 600; margin-bottom: 1rem; color: var(--verde-oscuro); }
+  .opcion-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    margin-bottom: 0.4rem;
+    border: 1px solid var(--crema-oscura);
+    background: var(--crema);
+    transition: all 0.15s;
+    color: var(--texto-principal);
+  }
+  .opcion-label:hover { background: var(--crema-oscura); }
+  .opcion-label input { display: none; }
+  .opcion-label.seleccionada { border-color: var(--verde-medio); background: #eaf4ed; }
+  .opcion-label.correcta { border-color: var(--verde-claro); background: #d4edda; color: var(--verde-oscuro); }
+  .opcion-label.incorrecta { border-color: var(--rojo-acento); background: #f8d7da; color: var(--rojo-acento); }
+  .feedback-box {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .feedback-box.visible { display: block; }
+  .feedback-box.correcto { background: #d4edda; border-left: 3px solid var(--verde-claro); color: var(--verde-oscuro); }
+  .feedback-box.incorrecto { background: #f8d7da; border-left: 3px solid var(--rojo-acento); color: var(--rojo-acento); }
+  .btn-verificar {
+    padding: 0.5rem 1.25rem;
+    background: var(--verde-oscuro);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    transition: background 0.15s;
+  }
+  .btn-verificar:hover { background: var(--verde-medio); }
+  .quiz-score {
+    background: var(--verde-oscuro);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dorado-suave);
+  }
+  .score-label { font-size: 13px; color: var(--verde-suave); }
+
+  /* PREGUNTAS ABIERTAS */
+  .pregunta-abierta {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--crema-oscura);
+  }
+  .pregunta-abierta .enunciado { font-size: 14.5px; font-weight: 600; margin-bottom: 0.75rem; color: var(--verde-oscuro); }
+  .textarea-respuesta {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.75rem;
+    border: 1px solid var(--crema-oscura);
+    border-radius: 8px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    resize: vertical;
+    background: var(--crema);
+    color: var(--texto-principal);
+  }
+  .pista-toggle {
+    font-size: 12px;
+    color: var(--verde-claro);
+    cursor: pointer;
+    margin-top: 0.5rem;
+    display: inline-block;
+    border: none;
+    background: none;
+    font-family: 'Source Serif 4', serif;
+    text-decoration: underline;
+    padding: 0;
+  }
+  .pista-box {
+    display: none;
+    margin-top: 0.5rem;
+    background: #fafaf3;
+    border: 1px dashed var(--dorado);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    color: var(--texto-secundario);
+    font-style: italic;
+  }
+  .pista-box.visible { display: block; }
+
+  /* SIMULACRO */
+  .caso-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--crema-oscura);
+    border-top: 4px solid var(--dorado);
+  }
+  .caso-badge {
+    display: inline-block;
+    background: var(--dorado);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+  .caso-enunciado {
+    background: var(--crema-oscura);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    margin: 0.75rem 0 1rem;
+    border-left: 3px solid var(--dorado);
+    font-style: italic;
+  }
+  .caso-preguntas { font-size: 13.5px; }
+  .caso-preguntas li {
+    padding: 0.4rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--texto-secundario);
+  }
+  .caso-preguntas li::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    color: var(--dorado);
+    font-weight: 700;
+  }
+  .concepto-tag {
+    display: inline-block;
+    background: var(--crema-oscura);
+    color: var(--verde-oscuro);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin: 2px;
+    border: 1px solid var(--verde-suave);
+  }
+</style>
+
+<div class="guide-header">
+  <p class="pretitulo">Guía de Estudio Integral · Crecimiento y Desarrollo de Árboles</p>
+  <h1>Transporte de Foto-asimilados<br><span style="font-weight:400;font-size:1.5rem">(Productos de la Fotosíntesis)</span></h1>
+  <p class="subtitulo"><span class="leaf-deco">✦</span>Dra. Karen Peña-Rojas · Universidad de Chile · Otoño 2026<span class="leaf-deco">✦</span></p>
+</div>
+
+<div class="tabs-nav">
+  <button class="tab-btn active" onclick="showTab('mapa')">① Mapa Conceptual</button>
+  <button class="tab-btn" onclick="showTab('glosario')">② Glosario</button>
+  <button class="tab-btn" onclick="showTab('resumen')">③ Resumen por Capas</button>
+  <button class="tab-btn" onclick="showTab('importancia')">④ Por qué importa</button>
+  <button class="tab-btn" onclick="showTab('protocolos')">⑤ Protocolos y Datos</button>
+  <button class="tab-btn" onclick="showTab('quiz')">⑥ Quiz (10 MC)</button>
+  <button class="tab-btn" onclick="showTab('abiertas')">⑦ Preguntas Abiertas</button>
+  <button class="tab-btn" onclick="showTab('simulacro')">⑧ Simulacro de Examen</button>
+</div>
+
+<!-- ① MAPA CONCEPTUAL -->
+<div class="tab-content active" id="tab-mapa">
+  <h2>Mapa Conceptual Sintetizado</h2>
+  <p class="section-intro">Los 5 pilares fundamentales y sus relaciones</p>
+
+  <div class="pillar-grid">
+    <div class="pillar-card p1">
+      <span class="pillar-num">1</span>
+      <h3 style="color:#2d5a3d">Rutas y mecanismo de transporte</h3>
+      <p>Los fotoasimilados se transportan a largas distancias <em>exclusivamente</em> por flujo de masas, a través del floema (sacarosa) y el xilema (agua y minerales). La difusión célula a célula es insuficiente para distancias de centímetros a metros.</p>
+    </div>
+    <div class="pillar-card p2">
+      <span class="pillar-num">2</span>
+      <h3 style="color:#c4922a">Estructura del floema</h3>
+      <p>El floema conduce la savia elaborada mediante tubos cribosos (angiospermas) o células cribosas (gimnospermas / Pináceas). Las células acompañantes aportan ATP y regulan la carga. La proteína P sella tubos dañados; la calosa bloquea poros.</p>
+    </div>
+    <div class="pillar-card p3">
+      <span class="pillar-num">3</span>
+      <h3 style="color:#8b2e2e">Fuentes y sumideros</h3>
+      <p>Los fotoasimilados se movilizan desde <em>órganos fuente</em> (productores con excedente: hojas maduras) hacia <em>órganos sumidero</em> (consumidores deficientes: ápices, frutos, raíces). La posición fuente/sumidero cambia con la ontogenia.</p>
+    </div>
+    <div class="pillar-card p4">
+      <span class="pillar-num">4</span>
+      <h3 style="color:#2e4a8b">Carga y descarga floemática</h3>
+      <p>La <em>carga</em> en el floema es por transporte activo (ATPasa-H⁺ + simportador sacarosa/K⁺). La <em>descarga</em> puede ser pasiva (simplástica, en órganos vegetativos) o activa (apoplástica, en órganos de reserva). El azúcar transportado es principalmente sacarosa.</p>
+    </div>
+    <div class="pillar-card p5">
+      <span class="pillar-num">5</span>
+      <h3 style="color:#7a4a8b">Teoría del flujo de Münch (flujo de masa por diferencial de Ψ hídrico)</h3>
+      <p>La carga de sacarosa en la fuente genera un Ψs más negativo → entra agua por ósmosis → aumenta la presión de turgencia → flujo de masa hacia el sumidero. La descarga en el sumidero reduce la concentración → sale agua → el movimiento continúa. El transporte es bidireccional pero <em>nunca dentro del mismo tubo</em>.</p>
+    </div>
+  </div>
+
+  <div class="relaciones-box">
+    <strong>¿Cómo se relacionan entre sí los 5 pilares?</strong><br>
+    El pilar 1 (mecanismo general) establece que el floema es la ruta principal. Para entender esa ruta, necesitas el pilar 2 (quién conduce: tubos cribosos y células acompañantes). La movilización no es al azar: el pilar 3 explica que el destino lo define la relación fuente/sumidero. Pero ¿cómo entra y sale el azúcar del floema? Eso lo describe el pilar 4. Y la <em>fuerza motriz</em> de todo ese movimiento —el motor— es el pilar 5: la diferencia de presión generada osmóticamente entre fuente y sumidero, según Münch.
+  </div>
+</div>
+
+<!-- ② GLOSARIO -->
+<div class="tab-content" id="tab-glosario">
+  <h2>Glosario Técnico</h2>
+  <p class="section-intro">Terminología esencial del material</p>
+  <input class="glosario-search" type="text" placeholder="Buscar término..." oninput="filtrarGlosario(this.value)">
+  <div id="glosario-lista">
+    <div class="glosario-item" data-term="fotoasimilados">
+      <div class="glosario-term">Fotoasimilados</div>
+      <div class="glosario-def">Sustancias elaboradas mediante la fotosíntesis (principalmente sacarosa) que son transportadas por el floema desde los órganos productores hacia los órganos consumidores. Se distinguen de los minerales y el agua porque son moléculas orgánicas de bajo peso molecular y sin carácter reductor.</div>
+    </div>
+    <div class="glosario-item" data-term="floema">
+      <div class="glosario-term">Floema</div>
+      <div class="glosario-def">Tejido vascular conductor de savia elaborada. Está compuesto por elementos cribosos (tubos cribosos en angiospermas, células cribosas en gimnospermas), células acompañantes, células parenquimáticas y fibras. Funciona a pH básico (~8) y contiene una solución de alta concentración (10–15% materia seca, Ψs entre -1 y -3 MPa) de viscosidad doble a la del agua.</div>
+    </div>
+    <div class="glosario-item" data-term="tubo criboso">
+      <div class="glosario-term">Tubo criboso</div>
+      <div class="glosario-def">Elemento conductor del floema en Magnoliáceas (angiospermas). Son células unidas en serie que forman un tubo; sus paredes transversales se transforman en placas cribosas con canales abiertos. Contienen proteína P y están íntimamente asociadas a células acompañantes que les suministran ATP.</div>
+    </div>
+    <div class="glosario-item" data-term="célula cribosa">
+      <div class="glosario-term">Célula cribosa</div>
+      <div class="glosario-def">Elemento conductor del floema en Pináceas (gimnospermas). A diferencia de los tubos cribosos, no forman placas cribosas diferenciadas (todas las áreas cribosas son similares) y carecen de proteína P. Las células albuminosas cumplen una función similar a las células acompañantes.</div>
+    </div>
+    <div class="glosario-item" data-term="célula acompañante">
+      <div class="glosario-term">Célula acompañante</div>
+      <div class="glosario-def">Célula estrechamente asociada al tubo criboso; controla su metabolismo y suministra ATP. Existen tres tipos funcionales: (1) célula intermediaria (incorpora azúcares vía plasmodesmos/simplasto), (2) célula acompañante ordinaria (pocos plasmodesmos, cloroplastos con tilacoides desarrollados) y (3) célula de transferencia (invaginaciones en pared, incorpora solutos desde el apoplasto).</div>
+    </div>
+    <div class="glosario-item" data-term="placa cribosa">
+      <div class="glosario-term">Placa cribosa</div>
+      <div class="glosario-def">Pared transversal perforada que separa elementos cribosos sucesivos en los tubos cribosos de angiospermas. Sus poros están abiertos en condiciones normales y permiten el flujo de savia elaborada. Cuando el tubo se daña, la proteína P tapona los poros y la calosa se deposita entre la membrana plasmática y la pared celular para aislar la zona dañada.</div>
+    </div>
+    <div class="glosario-item" data-term="proteína p">
+      <div class="glosario-term">Proteína P</div>
+      <div class="glosario-def">Proteína exclusiva de los tubos cribosos de dicotiledóneas y muchas monocotiledóneas; ausente en Pináceas. Su función principal es sellar rápidamente los poros de la placa cribosa cuando el tubo se daña (tapona los poros), evitando la pérdida de savia elaborada. No se encuentra en células cribosas de gimnospermas.</div>
+    </div>
+    <div class="glosario-item" data-term="calosa">
+      <div class="glosario-term">Calosa</div>
+      <div class="glosario-def">Polisacárido (β-1,3-glucano) sintetizado por una enzima de la membrana plasmática y depositado entre la membrana y la pared celular. Contribuye al sellado de tubos cribosos dañados y actúa en la regulación del tamaño de los poros en las placas cribosas.</div>
+    </div>
+    <div class="glosario-item" data-term="órgano fuente">
+      <div class="glosario-term">Órgano fuente (productor / exportador)</div>
+      <div class="glosario-def">Órgano donde la producción o acumulación de fotoasimilados supera sus propias necesidades metabólicas; libera (exporta) el excedente al floema. Ejemplos: hojas maduras en plena actividad fotosintética, tejidos de reserva de semillas en germinación, órganos de almacenamiento durante la fase de exportación.</div>
+    </div>
+    <div class="glosario-item" data-term="órgano sumidero">
+      <div class="glosario-term">Órgano sumidero (consumidor)</div>
+      <div class="glosario-def">Órgano donde la producción propia de carbohidratos es insuficiente para cubrir sus necesidades, o que acumula reservas. Importa fotoasimilados del floema. Ejemplos: ápices meristemáticos, hojas jóvenes en expansión, flores, frutos y semillas en formación, órganos de almacenamiento en carga.</div>
+    </div>
+    <div class="glosario-item" data-term="carga floemática">
+      <div class="glosario-term">Carga floemática</div>
+      <div class="glosario-def">Proceso por el cual la sacarosa entra al tubo criboso desde el mesófilo. Es un transporte activo que consume ATP: la ATPasa-H⁺ bombea protones hacia el apoplasto creando un gradiente electroquímico; a continuación, un simportador sacarosa/K⁺ aprovecha ese gradiente para introducir la sacarosa al tubo criboso. Puede ocurrir vía apoplasto o simplasto según la especie.</div>
+    </div>
+    <div class="glosario-item" data-term="descarga floemática">
+      <div class="glosario-term">Descarga floemática</div>
+      <div class="glosario-def">Salida de la sacarosa del tubo criboso hacia las células del sumidero. El mecanismo depende del tipo de órgano: simplástica (pasiva, via plasmodesmos) en órganos vegetativos en crecimiento; apoplástica (activa) en órganos de reserva y en frutos/cubiertas seminales, con una fase posterior simplástica hacia el embrión.</div>
+    </div>
+    <div class="glosario-item" data-term="teoría münch">
+      <div class="glosario-term">Teoría del flujo de presión (Münch)</div>
+      <div class="glosario-def">Modelo que explica el transporte de larga distancia en el floema: la carga de sacarosa en la fuente genera un Ψs muy negativo → entrada de agua por ósmosis → alta presión de turgencia. El sumidero tiene baja concentración de azúcar → baja presión de turgencia. Este diferencial de presión (Ψhídrico) impulsa el flujo de masa desde fuente a sumidero. La descarga en el sumidero reduce la concentración, permitiendo salida de agua y continuidad del flujo.</div>
+    </div>
+    <div class="glosario-item" data-term="flujo de masas">
+      <div class="glosario-term">Flujo de masas (bulk flow)</div>
+      <div class="glosario-def">Movimiento de una solución en bloque (soluto + solvente) impulsado por un gradiente de presión, a través del lumen de conductos especializados. Es el único mecanismo capaz de mover solutos con eficacia a las grandes distancias presentes en las plantas vasculares, superando las limitaciones de la difusión.</div>
+    </div>
+    <div class="glosario-item" data-term="simplasto apoplasto">
+      <div class="glosario-term">Simplasto y Apoplasto</div>
+      <div class="glosario-def">El simplasto es el compartimento continuo de citoplasma interconectado por plasmodesmos; el transporte simplástico no requiere cruzar membranas. El apoplasto es el espacio fuera de las membranas plasmáticas (paredes celulares + espacios intercelulares); el transporte apoplástico requiere traversar la membrana para entrar o salir de la célula.</div>
+    </div>
+    <div class="glosario-item" data-term="partición aclareo">
+      <div class="glosario-term">Partición de asimilados / Aclareo / Despuntado</div>
+      <div class="glosario-def">La partición es la distribución diferencial de fotoasimilados entre los distintos sumideros y determina el patrón de crecimiento y la productividad. El aclareo (eliminación de frutos en desarrollo) y el despuntado (eliminación de ápices de brotes) son prácticas hortícolas que modifican la partición para favorecer ciertos sumideros.</div>
+    </div>
+    <div class="glosario-item" data-term="estilete áfidos">
+      <div class="glosario-term">Estilete de áfidos</div>
+      <div class="glosario-def">Técnica de investigación que aprovecha que los áfidos introducen su pieza bucal modificada (estilete) directamente en los tubos cribosos. La presión interna del floema empuja el fluido floemático hacia el tubo digestivo del insecto; el análisis de ese fluido permite estudiar la composición del contenido floemático sin perturbarlo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ RESUMEN POR CAPAS -->
+<div class="tab-content" id="tab-resumen">
+  <h2>Resumen por Capas</h2>
+  <p class="section-intro">Párrafo integrador + puntos clave por tema</p>
+
+  <div class="resumen-bloque">
+    <h3>1. ¿Por qué se necesita un sistema de transporte de larga distancia?</h3>
+    <div class="resumen-parrafo">La difusión y el transporte célula a célula son demasiado lentos para cubrir las distancias (centímetros a metros) que separan los órganos fotosintéticos de los no fotosintéticos en una planta vascular. Por ello, la planta utiliza conductos especializados —floema y xilema— a través de los cuales el agua arrastra disueltos en un flujo de masas, el único mecanismo capaz de mover nutrientes con eficacia a esas escalas.</div>
+    <div class="punto-clave">Los fotoasimilados = sustancias elaboradas en la fotosíntesis, transportadas por el <strong>floema</strong>. El xilema conduce el agua con minerales (savia bruta).</div>
+    <div class="punto-clave">El flujo de masas es el mecanismo esencial: solvente + soluto se mueven juntos por un gradiente de presión a través del lumen de los conductos.</div>
+    <div class="punto-clave">Las velocidades en el floema van de 13 cm/h (Picea) hasta 660 cm/h (hoja de Zea), lo que es incompatible con simple difusión.</div>
+  </div>
+
+  <div class="resumen-bloque">
+    <h3>2. Estructura del floema: tubos y células cribosas</h3>
+    <div class="resumen-parrafo">El floema conduce la savia elaborada a través de elementos cribosos cuya identidad varía según el grupo taxonómico: en angiospermas (Magnoliáceas) son tubos cribosos con placas cribosas de canales abiertos; en gimnospermas (Pináceas) son células cribosas sin placas diferenciadas. Tanto en un caso como en el otro, las células acompañantes (o albuminosas) suministran energía metabólica y regulan la función de los elementos conductores.</div>
+    <div class="punto-clave">Tubos cribosos (angiospermas): placas cribosas abiertas, proteína P presente, células acompañantes suministran ATP.</div>
+    <div class="punto-clave">Células cribosas (gimnospermas/Pináceas): sin placas cribosas, sin proteína P, poros parecen bloqueados por membranas; células albuminosas como análogas a células acompañantes.</div>
+    <div class="punto-clave">Proteína P: sella poros dañados. Calosa: sintetizada en membrana plasmática, depositada entre membrana y pared → bloqueo de poros.</div>
+    <div class="punto-clave">Tipos de células acompañantes: (1) intermediarias → simplasto (plasmodesmos abundantes), (2) ordinarias → apoplasto, (3) transferencia → apoplasto con invaginaciones de pared.</div>
+  </div>
+
+  <div class="resumen-bloque">
+    <h3>3. Fuentes y sumideros: del productor al consumidor</h3>
+    <div class="resumen-parrafo">Los fotoasimilados no se mueven ciegamente hacia arriba o hacia abajo, sino desde órganos fuente (donde el balance fotosintético es excedentario) hacia órganos sumidero (donde la demanda supera la producción local). Esta dinámica fuente-sumidero no es fija: cambia con el desarrollo de la planta. Al inicio, todos los órganos actúan como sumideros; posteriormente, las hojas maduras se convierten en fuentes. Durante la fructificación, los frutos en formación se tornan los sumideros prioritarios.</div>
+    <div class="punto-clave">Fuente = producción/acumulación de fotoasimilados &gt; necesidades metabólicas. Exporta el excedente.</div>
+    <div class="punto-clave">Sumidero = producción &lt; necesidades, o almacena reservas. Importa fotoasimilados.</div>
+    <div class="punto-clave">Los sumideros compiten entre sí. La "fuerza del sumidero" depende del número de células iniciales del fruto (ej. manzano) y de la regulación hormonal.</div>
+    <div class="punto-clave">Prácticas hortícolas como el aclareo y el despuntado manipulan la partición para dirigir los asimilados hacia los órganos de interés agronómico.</div>
+  </div>
+
+  <div class="resumen-bloque">
+    <h3>4. Carga y descarga en el floema</h3>
+    <div class="resumen-parrafo">Para que la sacarosa entre al floema, debe "cargarse" activamente: la ATPasa-H⁺ de la célula acompañante bombea protones hacia el apoplasto, creando un gradiente electroquímico; un simportador sacarosa/K⁺ aprovecha ese gradiente para co-transportar la sacarosa al interior del tubo criboso. La descarga, en cambio, depende del tipo de sumidero: es pasiva (simplástica, por plasmodesmos) en órganos vegetativos en crecimiento, y activa (apoplástica) en órganos de reserva, frutos y semillas.</div>
+    <div class="punto-clave">Carga: siempre activa (consume ATP). Vías: apoplasto (mayoría) o simplasto (células intermediarias).</div>
+    <div class="punto-clave">Mecanismo de carga: ATPasa-H⁺ → gradiente H⁺ → simportador sacarosa/K⁺ lleva sacarosa al interior del tubo criboso.</div>
+    <div class="punto-clave">Descarga vegetativa: simplástica (pasiva). Descarga en reserva: apoplástica (activa). Semillas: primero apoplástica, luego simplástica hacia el embrión.</div>
+  </div>
+
+  <div class="resumen-bloque">
+    <h3>5. Teoría del flujo de masa de Münch</h3>
+    <div class="resumen-parrafo">La teoría de Münch explica la fuerza motriz del transporte en el floema mediante una analogía osmométrica: en la fuente, la concentración de sacarosa cargada es alta → Ψs muy negativo → entrada masiva de agua → presión de turgencia elevada. En el sumidero, la descarga reduce la concentración → Ψs menos negativo → presión de turgencia baja. Este diferencial de presión hidrostática impulsa el flujo de masa desde fuente (alta presión) hacia sumidero (baja presión). El transporte puede ser bidireccional en la planta, pero nunca dentro del mismo tubo criboso.</div>
+    <div class="punto-clave">Fuerza motriz: diferencial de Ψhídrico (en realidad diferencial de presión de turgencia) entre fuente y sumidero.</div>
+    <div class="punto-clave">La carga genera alta P de turgencia en la fuente; la descarga baja P en el sumidero → flujo neto de fuente a sumidero.</div>
+    <div class="punto-clave">El transporte es bidireccional a nivel de planta (distintos tubos) pero unidireccional dentro de cada tubo criboso individual.</div>
+  </div>
+</div>
+
+<!-- ④ POR QUÉ IMPORTA -->
+<div class="tab-content" id="tab-importancia">
+  <h2>Por qué es importante</h2>
+  <p class="section-intro">Relevancia práctica y académica de cada concepto</p>
+
+  <div class="importancia-card">
+    <div class="importancia-icono">🌾</div>
+    <div>
+      <h3>Productividad agrícola y forestal</h3>
+      <p>La partición de asimilados determina qué fracción de la biomasa total llega a los órganos de interés económico (granos, frutos, madera). Comprender cómo los sumideros "compiten" por los fotoasimilados permite explicar técnicas como el aclareo de frutos, el despuntado de brotes y la poda, que son prácticas universales en fruticultura y silvicultura orientadas a maximizar el rendimiento.</p>
+    </div>
+  </div>
+
+  <div class="importancia-card">
+    <div class="importancia-icono">🌿</div>
+    <div>
+      <h3>Fisiología forestal: anillado y defensa</h3>
+      <p>La técnica del anillado (que interrumpe el floema) fue clave en la historia para demostrar que la savia elaborada fluye por la corteza. En árboles forestales, el anillado interrumpe el suministro de carbohidratos a las raíces, lo que puede matar al árbol. También explica por qué los insectos que atacan el floema (como los áfidos) debilitan tan significativamente a las plantas forestales.</p>
+    </div>
+  </div>
+
+  <div class="importancia-card">
+    <div class="importancia-icono">🌱</div>
+    <div>
+      <h3>Comprensión del crecimiento arbóreo</h3>
+      <p>Esta materia es parte del curso de Crecimiento y Desarrollo de Árboles porque la distribución de fotoasimilados a las diferentes partes del árbol (raíces, tronco, copa) define los patrones de crecimiento radial y longitudinal. La formación del leño depende del suministro de asimilados desde las hojas hacia el cambium vascular, lo que conecta directamente con los estudios de dendrocronología.</p>
+    </div>
+  </div>
+
+  <div class="importancia-card">
+    <div class="importancia-icono">💊</div>
+    <div>
+      <h3>Transporte de agroquímicos sistémicos</h3>
+      <p>El floema no solo transporta sacarosa: también mueve herbicidas y plaguicidas sistémicos, virus y reguladores de crecimiento. Entender la direccionalidad (fuente → sumidero) permite diseñar estrategias de aplicación de agroquímicos que aprovechen el sistema de transporte de la propia planta para llegar a tejidos de difícil acceso.</p>
+    </div>
+  </div>
+
+  <div class="importancia-card">
+    <div class="importancia-icono">🔬</div>
+    <div>
+      <h3>Metodología científica aplicada</h3>
+      <p>Las técnicas de investigación del floema (anillado, isótopos radiactivos ¹⁴CO₂, estilete de áfidos, microscopía) son ejemplos ilustrativos de cómo la ciencia avanza usando herramientas indirectas para estudiar procesos que no se pueden observar directamente. Esto es relevante para la comprensión de la filosofía del método científico en ecología y fisiología vegetal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ PROTOCOLOS Y CÁLCULOS CRÍTICOS -->
+<div class="tab-content" id="tab-protocolos">
+  <h2>Protocolos y Datos Críticos</h2>
+  <p class="section-intro">Procedimientos específicos, datos cuantitativos y relaciones de causa-efecto precisas del material</p>
+
+  <div class="protocolo-box">
+    <h3>⚗ Técnica del marcaje con ¹⁴CO₂ (Vicia faba)</h3>
+    <div class="protocolo-paso"><div class="paso-num">1</div><div>Colocar 2 hojas de <em>Vicia faba</em> en un contenedor hermético de Plexiglás que genera ¹⁴CO₂ radiactivo.</div></div>
+    <div class="protocolo-paso"><div class="paso-num">2</div><div>Exponer las hojas a la luz y al ¹⁴CO₂ durante exactamente <strong>35 minutos</strong>. Durante ese tiempo, el ¹⁴CO₂ se incorpora como azúcares radiactivos.</div></div>
+    <div class="protocolo-paso"><div class="paso-num">3</div><div>Cortar secciones longitudinales (B) y transversales (C) del tallo y someterlas a autorradiografía.</div></div>
+    <div class="protocolo-paso"><div class="paso-num">4</div><div>Resultado: la radiactividad aparece asociada <em>exclusivamente</em> a los tejidos del floema, demostrando que es el floema quien conduce los fotoasimilados recién sintetizados.</div></div>
+  </div>
+
+  <div class="protocolo-box">
+    <h3>⚗ Técnica del estilete de áfidos</h3>
+    <div class="protocolo-paso"><div class="paso-num">1</div><div>El áfido introduce su estilete (pieza bucal modificada) hasta penetrar los tubos cribosos del floema, atravesando la epidermis y el mesófilo sin romper otras células.</div></div>
+    <div class="protocolo-paso"><div class="paso-num">2</div><div>La presión interna del fluido floemático (superior a la presión atmosférica) empuja el contenido hacia el tubo digestivo del áfido, llegando incluso a emerger por el extremo distal del insecto como una gotita azucarada.</div></div>
+    <div class="protocolo-paso"><div class="paso-num">3</div><div>Se colectan muestras de esas gotitas para análisis cromatográfico de la composición del fluido floemático.</div></div>
+  </div>
+
+  <div class="protocolo-box">
+    <h3>📊 Composición del fluido floemático (Ricinus communis)</h3>
+    <table class="tabla-velocidades">
+      <tr><th>Componente</th><th>Concentración (mg/ml)</th></tr>
+      <tr><td>Materia Seca Total</td><td>100–125</td></tr>
+      <tr><td>Sacarosa</td><td>80–106</td></tr>
+      <tr><td>Aminoácidos</td><td>5.2</td></tr>
+      <tr><td>Ácidos orgánicos</td><td>2.0–3.2</td></tr>
+      <tr><td>Proteínas</td><td>1.4–2.2</td></tr>
+      <tr><td>Potasio</td><td>2.3–4.4</td></tr>
+      <tr><td>Cloruro</td><td>0.35–0.67</td></tr>
+      <tr><td>Fosfatos</td><td>0.35–0.55</td></tr>
+      <tr><td>Magnesio</td><td>0.10–0.12</td></tr>
+    </table>
+    <p style="font-size:12.5px;color:var(--texto-secundario);margin-top:0.75rem">Características generales: pH básico (~8) · Materia seca 10–15% · Ψs entre -1 y -3 MPa · Viscosidad ~2× la del agua · Azúcares sin carácter reductor · N transportado como aminoácidos.</p>
+  </div>
+
+  <div class="protocolo-box">
+    <h3>📊 Velocidades de translocación en el floema (distintas especies)</h3>
+    <table class="tabla-velocidades">
+      <tr><th>Organismo</th><th>Velocidad (cm/hr)</th></tr>
+      <tr><td>Tallo de <em>Picea</em></td><td>13.2 <span class="vel-bar" style="width:8px"></span></td></tr>
+      <tr><td>Tallo de <em>Pinus</em></td><td>48 <span class="vel-bar" style="width:30px"></span></td></tr>
+      <tr><td>Tallo de <em>Fraxinus</em></td><td>48 <span class="vel-bar" style="width:30px"></span></td></tr>
+      <tr><td>Tallo de <em>Ipomoea</em></td><td>72 <span class="vel-bar" style="width:45px"></span></td></tr>
+      <tr><td>Tallo de <em>Ulmus</em></td><td>120 <span class="vel-bar" style="width:75px"></span></td></tr>
+      <tr><td>Hoja de <em>Triticum</em></td><td>168 <span class="vel-bar" style="width:105px"></span></td></tr>
+      <tr><td>Tallo de <em>Heracleum</em></td><td>210 <span class="vel-bar" style="width:130px"></span></td></tr>
+      <tr><td>Tallo de <em>Helianthus</em></td><td>240 <span class="vel-bar" style="width:150px"></span></td></tr>
+      <tr><td>Hoja de <em>Zea</em></td><td>660 <span class="vel-bar" style="width:200px;background:var(--dorado)"></span></td></tr>
+    </table>
+  </div>
+
+  <div class="protocolo-box">
+    <h3>⚙ Mecanismo paso a paso: Carga Floemática (activa)</h3>
+    <div class="protocolo-paso"><div class="paso-num">1</div><div>La <strong>ATPasa-H⁺</strong> (bomba de protones) en la membrana de la célula acompañante usa energía del ATP para bombear H⁺ hacia el apoplasto (exterior del tubo criboso).</div></div>
+    <div class="protocolo-paso"><div class="paso-num">2</div><div>Se crea un <strong>gradiente electroquímico de H⁺</strong> (alta concentración de H⁺ en apoplasto, baja en simplasto; diferencia de carga negativa interior).</div></div>
+    <div class="protocolo-paso"><div class="paso-num">3</div><div>El <strong>simportador sacarosa/K⁺</strong> aprovecha el gradiente: co-transporta H⁺ + sacarosa hacia el interior del tubo criboso en contra del gradiente de concentración de la sacarosa.</div></div>
+    <div class="protocolo-paso"><div class="paso-num">4</div><div>La alta concentración de sacarosa en el tubo criboso genera un Ψs muy negativo → entra agua por ósmosis → aumenta la presión de turgencia → se genera el gradiente de presión de Münch.</div></div>
+  </div>
+</div>
+
+<!-- ⑥ QUIZ MCQ -->
+<div class="tab-content" id="tab-quiz">
+  <h2>Cuestionario de Autoevaluación</h2>
+  <p class="section-intro">10 preguntas de opción múltiple · selecciona y verifica cada una</p>
+
+  <div id="quiz-container"></div>
+
+  <div class="quiz-score" id="score-box" style="display:none">
+    <div>
+      <div class="score-num" id="score-num">0/10</div>
+      <div class="score-label">respuestas correctas</div>
+    </div>
+    <div>
+      <div id="score-msg" style="font-size:14px;color:var(--verde-suave)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑦ PREGUNTAS ABIERTAS -->
+<div class="tab-content" id="tab-abiertas">
+  <h2>Preguntas Abiertas de Desarrollo</h2>
+  <p class="section-intro">5 preguntas que conectan dos o más conceptos · usa las pistas si las necesitas</p>
+
+  <div id="abiertas-container"></div>
+</div>
+
+<!-- ⑧ SIMULACRO DE EXAMEN -->
+<div class="tab-content" id="tab-simulacro">
+  <h2>Simulacro de Examen</h2>
+  <p class="section-intro">3 casos de estudio complejos que integran múltiples conceptos</p>
+
+  <div class="caso-card">
+    <span class="caso-badge">Caso 1 · Fisiología aplicada</span>
+    <h3>El manzano y la competencia entre frutos</h3>
+    <div class="caso-enunciado">Un productor de manzanas observa que cuando deja desarrollar todos los frutos de un árbol, estos resultan pequeños y de baja calidad. Al practicar aclareo (eliminar un 60% de los frutos en desarrollo), los frutos restantes son más grandes y sabrosos. La época de mayor crecimiento de los frutos coincide con el período de máxima actividad fotosintética de las hojas adultas.</div>
+    <ol class="caso-preguntas">
+      <li data-n="a)">Utilizando los conceptos de órgano fuente, órgano sumidero y partición de asimilados, explica fisiológicamente por qué el aclareo mejora la calidad de los frutos restantes. Menciona el rol de la "fuerza del sumidero" y la regulación hormonal.</li>
+      <li data-n="b)">Describe la ruta completa que sigue una molécula de sacarosa desde que se produce en el mesófilo de una hoja madura hasta que llega al parénquima de almacenamiento de un fruto en desarrollo. Incluye explícitamente los mecanismos de carga y descarga floemática y la vía (simplasto vs. apoplasto) en cada etapa.</li>
+      <li data-n="c)">Si se aplicara un herbicida sistémico (que se transporta por el floema) en las hojas más jóvenes —que aún no producen suficiente fotosíntesis—, ¿llegaría al fruto con la misma eficacia que si se aplicara en las hojas maduras? Justifica usando la teoría de fuentes y sumideros.</li>
+    </ol>
+    <div style="margin-top:1rem">
+      <span class="concepto-tag">Fuente/Sumidero</span>
+      <span class="concepto-tag">Partición</span>
+      <span class="concepto-tag">Carga floemática</span>
+      <span class="concepto-tag">Descarga floemática</span>
+      <span class="concepto-tag">Regulación hormonal</span>
+    </div>
+  </div>
+
+  <div class="caso-card">
+    <span class="caso-badge">Caso 2 · Estructura y función</span>
+    <h3>Coníferas vs. Latifoliadas: una comparación anatómica</h3>
+    <div class="caso-enunciado">Un investigador forestal compara la anatomía del floema de un pino (<em>Pinus radiata</em>) con la de un roble (<em>Quercus robur</em>). Constata que en el pino no hay placas cribosas diferenciadas, los poros parecen bloqueados por membranas y no hay proteína P, mientras que en el roble existen tubos cribosos con placas cribosas de canales abiertos y proteína P abundante.</div>
+    <ol class="caso-preguntas">
+      <li data-n="a)">Describe las diferencias estructurales entre las células cribosas del pino y los tubos cribosos del roble. ¿Qué implica la ausencia de proteína P en las coníferas en caso de daño mecánico al floema?</li>
+      <li data-n="b)">En el roble, ¿qué tipo de célula acompañante sería más probable encontrar en las venas menores de una hoja que carga azúcares fundamentalmente desde el apoplasto? Justifica tu respuesta describiendo la estructura de dicha célula.</li>
+      <li data-n="c)">La velocidad de translocación del floema en <em>Picea</em> (13,2 cm/h) es la más baja de la tabla de datos y corresponde a una conífera. Formula una hipótesis que vincule la ausencia de placas cribosas abiertas con esta baja velocidad. ¿Qué experimento podría probar o refutar tu hipótesis?</li>
+    </ol>
+    <div style="margin-top:1rem">
+      <span class="concepto-tag">Tubos cribosos</span>
+      <span class="concepto-tag">Células cribosas</span>
+      <span class="concepto-tag">Proteína P</span>
+      <span class="concepto-tag">Células acompañantes</span>
+      <span class="concepto-tag">Velocidades de translocación</span>
+    </div>
+  </div>
+
+  <div class="caso-card">
+    <span class="caso-badge">Caso 3 · Teoría e integración</span>
+    <h3>Münch en acción: un árbol al comienzo de la brotación primaveral</h3>
+    <div class="caso-enunciado">Al inicio de la primavera, un árbol caducifolio comienza a brotar. Las hojas nuevas aún no son fotosintéticamente autosuficientes y dependen de las reservas de almidón acumuladas en las raíces y en el parénquima del tronco. Semanas después, las hojas maduran y comienzan a exportar sacarosa hacia las raíces.</div>
+    <ol class="caso-preguntas">
+      <li data-n="a)">Usando la Teoría del flujo de presión de Münch, explica detalladamente qué ocurre con el potencial osmótico (Ψs), la entrada de agua y la presión de turgencia en el floema del tronco durante las dos fases descritas: (i) cuando los brotes son sumideros y las raíces son fuentes, y (ii) cuando las hojas maduras son fuentes y las raíces son sumideros. ¿En qué dirección fluye la savia elaborada en cada fase?</li>
+      <li data-n="b)">Durante la fase (i), las reservas de almidón en las raíces deben convertirse en sacarosa para ser cargadas al floema. ¿Por qué es la sacarosa (y no el almidón ni la glucosa) el azúcar de transporte? Conecta esto con las propiedades del fluido floemático descritas en el material.</li>
+      <li data-n="c)">Un silvicultor propone anillar el tronco de estos árboles a mitad del verano para aumentar el contenido de azúcares en las hojas y así mejorar el color del follaje otoñal. Predice, utilizando los mecanismos del floema, cuáles serían las consecuencias del anillado sobre las raíces y sobre la sobrevivencia a largo plazo del árbol.</li>
+    </ol>
+    <div style="margin-top:1rem">
+      <span class="concepto-tag">Teoría de Münch</span>
+      <span class="concepto-tag">Ontogenia</span>
+      <span class="concepto-tag">Fuente/Sumidero</span>
+      <span class="concepto-tag">Anillado</span>
+      <span class="concepto-tag">Ψ hídrico</span>
+      <span class="concepto-tag">Sacarosa como molécula de transporte</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function filtrarGlosario(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.glosario-item').forEach(item => {
+    const term = item.getAttribute('data-term');
+    const text = item.textContent.toLowerCase();
+    item.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+  });
+}
+
+const quizData = [
+  {
+    p: "¿Cuál es la razón principal por la que la difusión y el transporte célula a célula son insuficientes para el transporte de fotoasimilados en plantas vasculares?",
+    ops: ["La sacarosa es una molécula demasiado grande para cruzar membranas", "La difusión es demasiado lenta para cubrir distancias de centímetros a metros", "El xilema bloquea el paso de solutos orgánicos a larga distancia", "Las membranas vegetales son impermeables a los azúcares"],
+    c: 1,
+    fb: "Correcta. La difusión es eficaz solo a nivel celular. Para las grandes distancias que separan hojas de raíces o frutos en una planta, se requiere el flujo de masas a través de conductos especializados (floema), que permite velocidades de 13 a 660 cm/h."
+  },
+  {
+    p: "La proteína P en los tubos cribosos de angiospermas cumple principalmente la función de:",
+    ops: ["Transportar sacarosa desde el mesófilo hacia el tubo criboso", "Sellar los poros de la placa cribosa cuando el tubo es dañado", "Sintetizar calosa en respuesta a cambios de pH", "Actuar como receptor hormonal para regular la carga floemática"],
+    c: 1,
+    fb: "Correcta. La proteína P (P-protein) se redistribuye rápidamente cuando el tubo criboso es dañado, taponando los poros de la placa cribosa para evitar la pérdida de savia elaborada. Está ausente en Pináceas."
+  },
+  {
+    p: "¿Cuál de los siguientes es un correcto ejemplo de órgano FUENTE según el material de la Dra. Peña-Rojas?",
+    ops: ["Ápice meristemático en activo crecimiento", "Fruto en proceso de formación", "Hoja madura en plena actividad fotosintética", "Semilla en estadio de germinación temprana"],
+    c: 2,
+    fb: "Correcta. La hoja madura produce fotoasimilados en exceso respecto a sus propias necesidades metabólicas, por lo que los exporta al floema: es un órgano fuente. Los ápices, frutos en formación y semillas germinando son sumideros que importan asimilados."
+  },
+  {
+    p: "En la carga floemática, ¿cuál es el rol de la ATPasa-H⁺?",
+    ops: ["Transportar directamente la sacarosa hacia el interior del tubo criboso", "Generar un gradiente electroquímico de H⁺ que impulsa al simportador sacarosa/K⁺", "Fosforilar la sacarosa para hacerla impermeante a la membrana", "Bombear K⁺ hacia el exterior para crear un potencial de membrana negativo"],
+    c: 1,
+    fb: "Correcta. La ATPasa-H⁺ usa energía del ATP para expulsar H⁺ hacia el apoplasto, creando una alta concentración de H⁺ fuera del tubo y una carga negativa interior. Este gradiente electroquímico es la energía que impulsa al simportador para co-transportar sacarosa + H⁺ hacia el interior."
+  },
+  {
+    p: "Según la Teoría del flujo de presión de Münch, ¿qué ocurre en el SUMIDERO que permite la continuidad del flujo?",
+    ops: ["La sacarosa se carga activamente, generando alta presión de turgencia", "La descarga de sacarosa reduce la concentración, baja la presión de turgencia y sale agua", "El xilema bombea agua hacia el floema para mantener el flujo", "Los plasmodesmos se abren para permitir el paso masivo de sacarosa"],
+    c: 1,
+    fb: "Correcta. En el sumidero, la descarga de sacarosa baja su concentración (Ψs menos negativo), lo que provoca la salida de agua por ósmosis y la consecuente reducción de la presión de turgencia. Este diferencial de presión (fuente alta, sumidero baja) es la fuerza motriz del flujo de masa."
+  },
+  {
+    p: "¿Qué diferencia fundamental existe entre los tubos cribosos de angiospermas y las células cribosas de gimnospermas?",
+    ops: ["Los tubos cribosos carecen de células acompañantes; las células cribosas las poseen", "Los tubos cribosos tienen placas cribosas de canales abiertos y proteína P; las células cribosas no presentan ninguna de las dos", "Las células cribosas tienen pH ácido; los tubos cribosos tienen pH básico", "Solo los tubos cribosos transportan aminoácidos; las células cribosas solo transportan sacarosa"],
+    c: 1,
+    fb: "Correcta. Esta es la distinción taxonómica fundamental del material: angiospermas (Magnoliáceas) → tubos cribosos con placas cribosas abiertas y proteína P + células acompañantes. Gimnospermas (Pináceas) → células cribosas sin placas diferenciadas, sin proteína P, con células albuminosas como análogas funcionales."
+  },
+  {
+    p: "La técnica del anillado (extracción de un anillo de corteza) demostró que:",
+    ops: ["Los nutrientes minerales se transportan por la corteza hacia las hojas", "Los fotoasimilados se mueven por el floema (corteza) desde las hojas hacia abajo, acumulándose sobre el corte", "El xilema es la única vía para el transporte de azúcares en invierno", "Las hojas sintetizan sus propios nutrientes independientemente de las raíces"],
+    c: 1,
+    fb: "Correcta. Al interrumpir el floema (que está en la corteza), los asimilados que bajan desde las hojas se acumulan encima del corte, produciendo el característico abultamiento. Este fenómeno no ocurre en invierno porque el transporte se detiene cuando no hay fotosíntesis activa."
+  },
+  {
+    p: "¿Por qué la descarga floemática en un órgano de RESERVA es apoplástica y activa, mientras que en un órgano VEGETATIVO en crecimiento es simplástica y pasiva?",
+    ops: ["Porque los órganos de reserva tienen más plasmodesmos que los vegetativos", "Porque en órganos de reserva la sacarosa debe almacenarse en la vacuola contra un gradiente, lo que requiere energía y paso por la membrana", "Porque los órganos vegetativos no tienen membrana plasmática funcional", "Porque la sacarosa se convierte en glucosa antes de salir del tubo criboso en reserva"],
+    c: 1,
+    fb: "Correcta. En órganos vegetativos en crecimiento, la sacarosa puede fluir pasivamente desde el floema (alta concentración) hacia las células en división (que consumen rápido la sacarosa). En órganos de reserva, almacenar contra gradiente requiere transportadores activos en el apoplasto."
+  },
+  {
+    p: "Una de las principales características del fluido floemático es que sus azúcares 'no tienen carácter reductor'. ¿Qué implica esto?",
+    ops: ["Que no pueden ser utilizados en la respiración celular", "Que se transportan principalmente como sacarosa (un disacárido no reductor), no como glucosa o fructosa libres", "Que el fluido floemático tiene pH ácido", "Que los azúcares están unidos a proteínas para evitar su oxidación"],
+    c: 1,
+    fb: "Correcta. El azúcar de transporte es la sacarosa, un disacárido en el que los grupos reductores de glucosa y fructosa están enlazados entre sí, haciéndola químicamente estable y no reactiva. Esto es funcionalmente ventajoso para el transporte a larga distancia sin reacciones indeseadas."
+  },
+  {
+    p: "¿Cuál de los siguientes enunciados sobre la dirección del transporte en el floema es CORRECTO según el modelo de Münch?",
+    ops: ["El transporte siempre es descendente: de hojas hacia raíces", "El transporte es exclusivamente ascendente: de raíces hacia hojas", "Es bidireccional en la planta, siempre de fuente a sumidero, pero nunca dentro del mismo tubo criboso", "Puede ser bidireccional dentro del mismo tubo criboso según las condiciones"],
+    c: 2,
+    fb: "Correcta. La dirección del flujo en el floema es siempre de fuente (alta presión) a sumidero (baja presión), lo que puede ser ascendente o descendente según la posición de fuentes y sumideros. A nivel de planta el transporte es bidireccional (distintos tubos simultáneamente en distinto sentido), pero dentro de un tubo criboso individual el flujo es siempre en una sola dirección."
+  }
+];
+
+let puntaje = 0;
+let respondidas = 0;
+
+function buildQuiz() {
+  const cont = document.getElementById('quiz-container');
+  quizData.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-pregunta';
+    div.id = 'q'+i;
+    let html = `<div class="quiz-num">Pregunta ${i+1} de ${quizData.length}</div>`;
+    html += `<div class="quiz-enunciado">${q.p}</div>`;
+    q.ops.forEach((op, j) => {
+      html += `<label class="opcion-label" id="opt-${i}-${j}" onclick="seleccionar(${i},${j})"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${op}</label>`;
+    });
+    html += `<div><button class="btn-verificar" onclick="verificar(${i})">Verificar respuesta</button></div>`;
+    html += `<div class="feedback-box" id="fb-${i}"></div>`;
+    div.innerHTML = html;
+    cont.appendChild(div);
+  });
+}
+
+let selecciones = {};
+function seleccionar(qi, oi) {
+  if (document.getElementById('q'+qi).classList.contains('resuelta-bien') || 
+      document.getElementById('q'+qi).classList.contains('resuelta-mal')) return;
+  selecciones[qi] = oi;
+  for (let j = 0; j < 4; j++) {
+    const el = document.getElementById('opt-'+qi+'-'+j);
+    if (el) el.classList.toggle('seleccionada', j === oi);
+  }
+}
+
+function verificar(qi) {
+  const q = quizData[qi];
+  const qDiv = document.getElementById('q'+qi);
+  if (qDiv.classList.contains('resuelta-bien') || qDiv.classList.contains('resuelta-mal')) return;
+  if (selecciones[qi] === undefined) { alert('Selecciona una opción primero.'); return; }
+  
+  const sel = selecciones[qi];
+  const correcto = sel === q.c;
+  
+  for (let j = 0; j < 4; j++) {
+    const el = document.getElementById('opt-'+qi+'-'+j);
+    if (!el) continue;
+    el.classList.remove('seleccionada');
+    if (j === q.c) el.classList.add('correcta');
+    else if (j === sel && !correcto) el.classList.add('incorrecta');
+  }
+  
+  const fb = document.getElementById('fb-'+qi);
+  fb.classList.add('visible');
+  if (correcto) {
+    fb.classList.add('correcto');
+    fb.innerHTML = '✓ ' + q.fb;
+    qDiv.classList.add('resuelta-bien');
+    puntaje++;
+  } else {
+    fb.classList.add('incorrecto');
+    fb.innerHTML = '✗ La respuesta correcta es la opción ' + String.fromCharCode(65+q.c) + '. ' + q.fb;
+    qDiv.classList.add('resuelta-mal');
+  }
+  
+  respondidas++;
+  if (respondidas === quizData.length) {
+    const sb = document.getElementById('score-box');
+    sb.style.display = 'flex';
+    document.getElementById('score-num').textContent = puntaje + '/10';
+    const msgs = ['Revisa el material con calma, ¡cada repaso suma!', 'Buen inicio, algunos conceptos necesitan refuerzo.', 'Sólido dominio. Enfócate en los puntos que fallaste.', '¡Excelente! Dominas muy bien el material.', '¡Perfecto! Estás más que listo para el examen.'];
+    document.getElementById('score-msg').textContent = msgs[Math.min(Math.floor(puntaje/3), 4)];
+  }
+}
+
+const abiertas = [
+  {
+    n: "1",
+    e: "Compara la carga floemática vía apoplasto con la vía simplasto. ¿En qué tipo de célula acompañante ocurre cada una? ¿Qué estructuras celulares son críticas en cada caso y por qué?",
+    pista: "Relaciona: (a) célula de transferencia → apoplasto [invaginaciones de pared], (b) célula intermediaria → simplasto [plasmodesmos muy numerosos]. Luego conecta la estructura con el mecanismo de transporte."
+  },
+  {
+    n: "2",
+    e: "Un árbol frutal en etapa de fructificación masiva presenta un crecimiento radial del tronco muy reducido comparado con años anteriores. Usando los conceptos de competencia entre sumideros y partición de asimilados, explica por qué ocurre esto.",
+    pista: "Piensa quiénes compiten por los asimilados en esa etapa: frutos en desarrollo (sumideros muy fuertes) vs. cambium vascular (también sumidero). ¿Qué determina la 'fuerza del sumidero'?"
+  },
+  {
+    n: "3",
+    e: "Explica el experimento del marcaje con ¹⁴CO₂ en Vicia faba: diseño, resultado y qué conclusión específica permite extraer respecto a la función del floema.",
+    pista: "Describe el protocolo (35 min de exposición, autorradiografía) → el resultado (radiactividad solo en floema) → la conclusión (el floema es la vía de transporte de los fotoasimilados recién sintetizados)."
+  },
+  {
+    n: "4",
+    e: "¿Por qué el modelo de Münch se denomina 'flujo de masas generado por diferencial de potencial hídrico'? Conecta explícitamente el potencial osmótico (Ψs), la presión de turgencia (Ψp) y el flujo resultante en la fuente y en el sumidero.",
+    pista: "Recuerda: Ψ = Ψs + Ψp. En la fuente: alta sacarosa → Ψs muy negativo → entra agua → Ψp alto. En el sumidero: baja sacarosa → Ψs menos negativo → sale agua → Ψp bajo. El flujo va de mayor a menor Ψp."
+  },
+  {
+    n: "5",
+    e: "Discute cómo la posición fuente/sumidero de una hoja cambia a lo largo de su desarrollo ontogénico. ¿Qué implicaciones tiene esto para el diseño de experimentos que estudian el transporte de fotoasimilados en árboles de rápido crecimiento?",
+    pista: "Al inicio: hoja joven → sumidero (importa asimilados de otras hojas). Al madurar: hoja adulta → fuente. Implicación experimental: la edad de la hoja que se marca con ¹⁴CO₂ determinará hacia dónde irán los asimilados marcados."
+  }
+];
+
+function buildAbiertas() {
+  const cont = document.getElementById('abiertas-container');
+  abiertas.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = 'pregunta-abierta';
+    div.innerHTML = `
+      <div class="quiz-num">Pregunta abierta ${a.n} de 5</div>
+      <div class="enunciado">${a.e}</div>
+      <textarea class="textarea-respuesta" placeholder="Escribe tu respuesta aquí..."></textarea>
+      <div>
+        <button class="pista-toggle" onclick="togglePista(${i})">💡 Mostrar pista conceptual</button>
+        <div class="pista-box" id="pista-${i}">${a.pista}</div>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+function togglePista(i) {
+  document.getElementById('pista-'+i).classList.toggle('visible');
+}
+
+buildQuiz();
+buildAbiertas();
+</script>
